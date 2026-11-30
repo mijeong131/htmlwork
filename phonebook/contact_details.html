@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <title>Contact Details</title>
+
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+
+        body{
+            margin: 0;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            padding-top: 20px;
+        }
+
+        .container{
+            width: 390px;
+            max-width: 100%;
+            background-color: #dfdfdf;
+            padding: 12px;
+        }
+
+        .header{
+            height: 45px;
+            background-color: #535269;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            position: relative;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        /* 왼쪽 뒤로가기 화살표 */
+        .back{
+            position: absolute;
+            left: 15px;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* 상세정보 전체 영역 */
+        .detail-area{
+            margin-top: 10px;
+            height: 550px;
+            background-color: #f2f2f2;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* 프로필 사진과 이름 */
+        .profile{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+        }
+
+        .profile img{
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .profile span{
+            margin-top: 10px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* 연락처 정보 한 줄 */
+        .info{
+            display: flex;
+            align-items: center;
+            height: 50px;
+            padding: 8px 12px;
+            border-top: 1px solid #bbbbbb;
+            font-size: 16px;
+        }
+
+        /* 연락처 정보 아이콘 */
+        .info i{
+            width: 30px;
+            font-size: 25px;
+            margin-right: 10px;
+        }
+
+        .info:last-child{
+            border-bottom: 1px solid #bbbbbb;
+        }
+
+        /* 하단 버튼 영역 */
+        .button-area{
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 15px 10px;
+            border-top: 1px solid #bbbbbb;
+        }
+
+        .button-area button{
+            flex: 1;
+            height: 38px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .call{
+            background-color: #5555ff;
+            font-weight: bold;
+        }
+
+        .message{
+            background-color: #666666;
+            font-weight: bold;
+        }
+
+        .delete{
+            background-color: #ff3333;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="header">
+
+            <div class="back">
+                <i class="fa-solid fa-angle-left"></i>
+            </div>
+
+            <span>Contact Details</span>
+
+        </div>
+
+        <div class="detail-area">
+
+            <div class="info-area">
+
+                <div class="profile">
+                    <img id="profilePic" alt="프로필 사진" hidden>
+                    <span id="name"></span>
+                </div>
+
+                <div class="info">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Mobile: <span id="phone"></span></span>
+                </div>
+
+                <div class="info">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>Email: <span id="email"></span></span>
+                </div>
+
+                <div class="info">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Address: <span id="address"></span></span>
+                </div>
+
+            </div>
+
+            <div class="button-area">
+
+                <button class="call">
+                    <i class="fa-solid fa-phone"></i>
+                    Call
+                </button>
+
+                <button class="message">
+                    <i class="fa-solid fa-message"></i>
+                    Message
+                </button>
+
+                <button class="delete">
+                    <i class="fa-solid fa-trash-can"></i>
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+
+        // 주소에서 전달받은 연락처 ID 확인
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
+
+        const xhr = new XMLHttpRequest();
+
+        xhr.open("GET", "contacts.json");
+
+        xhr.onload = function(){
+            if(xhr.status == 200){
+                let data = JSON.parse(xhr.responseText);
+
+                let contact = null;
+
+                // ID가 없으면 화면 확인용으로 첫 번째 연락처 출력
+                if(id == null){
+                    contact = data[0];
+                }
+                else{
+                    // 전달받은 ID와 일치하는 연락처 찾기
+                    for(let i = 0; i < data.length; i++){
+                        if(data[i].id == id){
+                            contact = data[i];
+                            break;
+                        }
+                    }
+                }
+
+                // 선택한 연락처의 정보 출력
+                if(contact){
+
+                    document.querySelector("#profilePic").src = contact.pic;
+                    document.querySelector("#profilePic").hidden = false;
+
+                    document.querySelector("#name").textContent = contact.name;
+                    document.querySelector("#phone").textContent = contact.phone;
+                    document.querySelector("#email").textContent = contact.email || "-";
+                    document.querySelector("#address").textContent = contact.address || "-";
+
+                }
+                else{
+                    document.querySelector("#name").textContent = "Contact not found";
+                }
+            }
+        };
+
+        xhr.send();
+
+    </script>
+</body>
+</html>

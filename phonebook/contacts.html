@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <title>Contacts</title>
+
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+
+        body{
+            margin: 0;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            padding-top: 20px;
+        }
+
+        .container{
+            width: 390px;
+            max-width: 100%;
+            background-color: #dfdfdf;
+            padding: 12px;
+        }
+
+        .header{
+            height: 45px;
+            background-color: #535269;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            position: relative;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .add{
+            position: absolute;
+            right: 15px;
+            width: 38px;
+            height: 38px;
+            background-color: #5555ff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+        }
+
+        .search-area{
+            background-color: #e7e7e7;
+            padding: 15px 10px;
+            border-radius: 5px;
+        }
+
+        .search-box{
+            position: relative;
+        }
+
+        .search-box input{
+            width: 100%;
+            height: 42px;
+            border: 1px solid #aaaaaa;
+            border-radius: 2px;
+            padding-left: 45px;
+            font-size: 22px;
+        }
+
+        .search-box i{
+            position: absolute;
+            left: 9px;
+            top: 9px;
+            font-size: 25px;
+            color: #999999;
+        }
+
+        /* 연락처 전체 영역 */
+        .list-area{
+            position: relative;
+            background-color: white;
+            border-radius: 4px;
+        }
+
+        /* 알파벳 영역 */
+        .letter{
+            height: 40px;
+            background-color: #f2f2f2;
+            border-bottom: 1px solid #bbbbbb;
+            padding-left: 12px;
+            font-size: 21px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* 연락처 한 줄 */
+        .wrap{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 51px;
+            background-color: white;
+            border-bottom: 1px solid #bbbbbb;
+            padding: 3px 20px 3px 3px;
+        }
+
+        /* 프로필 사진 */
+        .pic{
+            width: auto;
+            border: 1px solid #999999;
+            border-radius: 50%;
+        }
+
+        .pic > img{
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* 이름, 전화번호 */
+        .content{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex: 1;
+            padding-left: 7px;
+            font-size: 17px;
+        }
+
+        /* 화살표 */
+        .arrow{
+            width: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #999999;
+            font-size: 26px;
+        }
+
+        /* 알파벳 세로 */
+        .alphabet{
+            position: absolute;
+            right: 5px;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 10px;
+            line-height: 17px;
+        }
+
+        .wrap:last-child{
+            height: 59px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <span>Contacts</span>
+
+            <div class="add">
+                <i class="fa-solid fa-plus"></i>
+            </div>
+        </div>
+
+        <div class="search-area">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search">
+            </div>
+
+        </div>
+
+        <div class="list-area">
+            <div class="list"></div>
+            <div class="alphabet"></div>
+        </div>
+    </div>
+
+    <script>
+
+        const list = document.querySelector(".list");
+        const alphabet = document.querySelector(".alphabet");
+
+        const xhttp = new XMLHttpRequest();
+
+        xhttp.open("GET", "contacts.json");
+
+        xhttp.onload = function(){
+            if(xhttp.status == 200){
+                let data = JSON.parse(xhttp.responseText);
+
+                // 이름을 알파벳 순서대로 정렬
+                data.sort(function(a, b){
+                    return a.name.localeCompare(b.name);
+                });
+
+                // 이전 연락처의 첫 번째 알파벳 저장
+                let previous = "";
+
+                // 연락처 데이터 개수만큼 반복
+                for(let i = 0; i < data.length; i++){
+                    let first = data[i].name.charAt(0);
+
+                    if(previous != first){
+                        list.innerHTML += `<div class="letter">${first}</div>`;
+                        previous = first;
+                    }
+
+                    let pb = `<div class="wrap">
+                            <div class="pic">
+                                <img src="${data[i].pic}"alt="사진" width="36" height="36">
+                            </div>
+
+                            <div class="content">
+                                <span>${data[i].name}</span>
+                                <span>${data[i].phone}</span>
+                            </div>
+
+                            <div class="arrow">
+                                <span>&gt;</span>
+                            </div>
+                        </div>`;
+
+                    // 연락처 화면에 추가
+                    list.innerHTML += pb;
+                }
+            }
+        };
+
+        xhttp.send();
+
+        let abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+        for(let i = 0; i < abc.length; i++){
+            alphabet.innerHTML += `<span>${abc[i]}</span>`;
+        }
+    </script>
+</body>
+</html>

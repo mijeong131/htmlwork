@@ -1,0 +1,18 @@
+{
+    // key: value형태 딕셔너리, 어떤 형이든 다 가능
+
+    "title": "자바프로그래밍기초",    // 문자열
+    "author": ["김미정", "김길동"],  // 배열
+    "price": 20000,                 // 졍수
+    "print": function(){            // 함수
+        console.log(title);
+
+    },
+
+    "addbook":{                     // 객체
+        "title":"자바프로그래밍기초-부록",
+        "author":["홍길동", "김길동"],
+        "price": 30000
+    }
+    
+}

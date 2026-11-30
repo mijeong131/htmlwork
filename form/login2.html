@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body{
+            /* width: fit-content; */
+            width: 50%;
+            margin: 0 auto;
+        }
+        
+        #wrap{
+            background-color: #d39c9cb2;
+            border-radius: 10px;
+            width: 100%;
+            padding-top: 10px;
+            padding-left: 10px;
+        }
+
+        #wrap>h3{
+            color:purple
+        }
+
+        .loginbox{
+            list-style: none;
+            padding: 0;
+        }
+
+        .loginbox>li:nth-child(1)>input{
+            width: 93%;
+            height: 20px;
+            background-color: #dddddd;
+            border-radius: 5px;
+            border: none;
+        }
+
+        .loginbox input[type="password"]{
+            width: 93%;
+            height: 20px;
+            background-color: #dddddd;
+            border-radius: 5px;
+            border: none;
+        }
+
+        .loginbox>li{
+            padding-bottom: 10px;
+        }
+
+        .loginbox input[type="submit"]{
+            width: 94.5%;
+            height: 30px;
+            background-color: rgba(183, 22, 183, 0.784);
+            border-radius: 5px;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+    <form action="login_proc.html" method="post">
+    <div id="wrap">
+        <h3>Login</h3>
+        <p>
+            <ul class="loginbox">
+                <li><input type="email" name="email" placeholder="Email"></li>
+                <li><input type="password" name="password" placeholder="Password"></li>
+                <li><input type="checkbox" name="idsave" id="idsave" checked>아이디 저장하기 
+                    <span><a href="member.html">회원가입</a></span></li>
+                <li><input type="submit" value="Login"></li>
+            </ul>
+        </p>
+    </div>    
+    </form>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        div{
+            width: 200px;
+            height: 200px;
+        }
+
+        span{
+            width: 200px;
+            height: 200px;
+        }
+
+        /* 블럭 속성만 너비(width) 가능, 인라인은 불가능 
+        인라인 블럭 속성으로 바꾸면 너비 가능해짐
+        인라인과 블럭속성 다 가지고 있는거임.*/
+        .span1{
+            display: inline-block;
+            width: 200px;
+            height: 200px;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div style="border: 1px solid red">div</div>
+
+    <!-- 그냥 빈공간 하나(한줄) 만들때도 p씀 -->
+    <p></p>
+
+    <!-- 구분선 만들때씀 hr -->
+    <hr>
+
+    <span class = "span1" style="border: 1px solid blue">span</span>
+    <span style="border: 1px solid orange">span</span>
+    
+</body>
+</html>

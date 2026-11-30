@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/fast-xml-parser@5.12.1/lib/fxp.min.js"></script>
+    <style>
+        .wrap{
+            display: flex;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .pic>img{
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid black;
+        }
+
+        .content{
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pic{width: auto;}
+        .content{width: 80%;}
+        .arrow{width: 10%;}
+        
+        .content{
+            justify-content: center;
+        }
+
+        .arrow{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .content{
+            padding-left: 10px;
+            gap: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+    <script>
+        xhttp = new XMLHttpRequest();
+        xhttp.open("get", "/phonebook/phonebook.xml");
+        xhttp.send();
+        xhttp.onload = function(){
+            data = xhttp.responseText; //수신데이터(xml)
+            console.log(data);
+
+        // xml파싱
+        const xml = new DOMParser();  //xml을 분석하기 위한 객체
+        const doc = xml.parseFromString(data, "text/xml");  //xml 도큐먼트를 생성
+        console.log("xml 분석", doc.getElementsByTagName("phonebooks"));
+        console.log("xml 분석", doc.getElementsByTagName("name")[0].innerHTML);
+        console.log("xml 분석", doc.getElementsByTagName("name")[0].textContent);
+        // let names = doc.getElementsByTagName("name");
+        // let tels = doc.getElementsByTagName("tel");
+        // 위의 주석 내용처럼 처리하면 변수를 2개 사용해야하므로 객체 형태로 한번에 변환처리
+        
+        // fast-xml-parser 라이브러리 확인
+        // const {XMLParser} = require("fast-xml-parser");
+        const xmlparser = new fxp.XMLParser();
+        let obj = xmlparser.parse(data);  //xml->json object 변경
+        console.log("xml->json", obj);
+        obj = obj["phonebooks"]["phonebook"];
+        
+
+        const body = document.querySelector("body");
+        for(let i=0; i<obj.length; i++){
+            const name = obj[i]["name"];
+            const tel = obj[i]["tel"];
+            console.log(name, tel);
+
+            const pb = `<div class="wrap" onclick="location.href='phonebook_proc.html?img=https://i.pinimg.com/736x/7c/69/0f/7c690f5d5c99b46120959d1488e17f7b.jpg&name=${name}&tel=${tel}'">
+            <div class="pic"><img src="https://i.pinimg.com/736x/7c/69/0f/7c690f5d5c99b46120959d1488e17f7b.jpg" alt="사진" width="100px" height="100px"></div>
+            <div class="content"><span>${name}</span><span>${tel}</span></div>
+            <div class="arrow"><span>&lt</span></div>
+            </div>`
+            body.innerHTML += pb+"<hr>";
+        }
+    }
+    </script>
+</body>
+</html>

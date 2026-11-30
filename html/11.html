@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        ul{
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        li{
+            border: 1px solid gray;
+            padding: 12px 8px;
+            text-align: center;
+        }
+
+        li:hover{
+            background-color: gray;
+            color: white;
+        }
+        
+        @media(max-width: 1024px){
+        body{
+            background-color: lightgray;
+            font-size: 20px;
+        }
+        ul{
+            flex-direction: row;
+        }
+
+        }
+
+        @media(max-width: 768px){
+        body{
+            background-color: skyblue;
+            font-size: 40px;
+        }
+        ul{
+            flex-direction: column;
+        }
+            
+        }
+    </style>
+</head>
+<body>
+    <p></p>
+    <div style="border:1px solid red">
+        <ul style="border: 1px solid blue">
+            <!-- 리스트 처럼 만들기 <li> -->
+            <li>학교소개</li>
+            <li>학습안내</li>
+            <li>방과후안내</li>
+            <li>게시판</li>
+        </ul>
+    </div>
+</body>
+</html>

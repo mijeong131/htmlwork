@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <title>Add Contact</title>
+
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+
+        body{
+            margin: 0;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            padding-top: 20px;
+        }
+
+        .container{
+            width: 390px;
+            max-width: 100%;
+            background-color: #dfdfdf;
+            padding: 12px;
+        }
+
+        .header{
+            height: 45px;
+            background-color: #535269;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        /* 연락처 입력 전체 영역 */
+        .add-area{
+            margin-top: 10px;
+            height: 550px;
+            background-color: #f2f2f2;
+            border-radius: 5%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* 입력창 영역 */
+        .input-area{
+            padding: 12px;
+        }
+
+        /* 입력창 한 줄 */
+        .input-box{
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .input-box input{
+            width: 100%;
+            height: 48px;
+            border: 1px solid #bbbbbb;
+            border-radius: 5px;
+            padding-left: 55px;
+            font-size: 16px;
+        }
+
+        /* 아이콘 */
+        .input-box i{
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 28px;
+            color: black;
+        }
+
+        /* 하단 버튼 영역 */
+        .button-area{
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px;
+            border-top: 1px solid #bbbbbb;
+        }
+
+        .button-area button{
+            flex: 1;
+            height: 40px;
+            border: none;
+            border-radius: 5px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .cancel{
+            background-color: #d9d9d9;
+            color: #777777;
+            font-weight: bold;
+        }
+
+        .save{
+            background-color: #5555ff;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <span>Add Contact</span>
+        </div>
+
+        <div class="add-area">
+            <div class="input-area">
+                <div class="input-box">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" placeholder="Name">
+                </div>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="tel" placeholder="Phone Number">
+                </div>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" placeholder="Email">
+                </div>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <input type="text" placeholder="Address">
+                </div>
+
+            </div>
+
+            <div class="button-area">
+                <button class="cancel">Cancel</button>
+                <button class="save">Save</button>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY COMPANY</title>
+
+    <style>
+        :root{
+            --font-size: 16px;
+            --text-color: #333333;
+            --bg-color: #f5f6fa;
+        }
+
+
+        * {box-sizing: border-box;}
+
+
+        body{
+            margin: 0;
+            font-family: Arial, sans-serif;
+            font-size: var(--font-size);
+            color: var(--text-color);
+            background: var(--bg-color);
+        }
+
+        h1, h2, h3, p{
+            margin-top: 0;
+        }
+
+        a{
+            /* 글자 밑에 밑줄 제거 */
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button{
+            cursor: pointer;
+            border: none;
+            color: rgba(165, 42, 42, 0.739);
+            background: rgba(249, 198, 144, 0.402);
+        }
+        
+
+        button:hover{
+            opacity: 0.7;
+        }
+
+
+        /* header */
+        .header{
+            background: rgba(25, 86, 25, 0.491);
+        }
+
+        .header > h2 {color: white;}
+
+        .header, .main, .footer{
+            padding: 20px;
+        }
+
+
+        /* 메뉴 */
+        .menu{
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .cards{
+            display: flex;
+            gap:20px;
+        }
+
+        .card{
+            min-width: 200px;
+            border: 1px solid gray;
+            border-radius: 10px;
+            background-color: white;
+            padding: 10px;
+            box-shadow: 0 5px 10px rgba(25, 86, 25, 0.491);
+        }
+
+        .card:hover{
+            background-color: rgb(255, 225, 141);
+            color: rgb(165, 73, 42);
+        }
+
+
+        .footer{
+            background: rgba(25, 86, 25, 0.491);
+            color: white;
+            text-align: center;
+        }
+
+        .footer > div{
+            margin: 0 auto;
+        }
+
+        .footer p{
+            margin-bottom: 0;
+        }
+
+        .search{
+            padding-top: 30px;
+        }
+
+        html, body{
+            min-height: 100%;
+        }
+
+        body{
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main{
+            flex: 1;
+        }
+
+    </style>
+</head>
+
+<body>
+    <header class = "header">
+        <h2>MY COMPANY</h2>
+    </header>
+
+    <main class = "main">
+        <!-- 네비게이트 -->
+         <nav class = "menu">
+            <a href="#">홈</a>
+            <a href="#">공지사항</a>
+            <a href="#">자료실</a>
+            <a href="#">고객센터</a>
+         </nav>
+
+         <!-- h태그와 p태그를 한쌍을 사용하여 제목(h)과 설명글(p)을 표시 -->
+          <h1>관리 대시보드</h1>
+          <p>업무 현황을 확인하는 페이지 입니다.</p>
+
+          <!-- 섹션은 글 목록 또는 카드들의 집합 공간(영역)을 의미하고 기사 내용(article) -->
+           <section class="cards">
+            <article class="card">
+                <h3>회원수</h3>
+                <h2>1,250명</h2>
+                <button>상세보기</button>
+            </article>
+
+            <article class="card">
+                <h3>게시글</h3>
+                <h2>350건</h2>
+                <button>상세보기</button>
+            </article>
+
+            <article class="card">
+                <h3>문의사항</h3>
+                <h2>25건</h2>
+                <button>상세보기</button>
+            </article>
+           </section>
+
+           <!-- 검색 -->
+            <div class  = "search">
+                <h2>회원검색</h2>
+                <input type = "text" placeholder = "회원이름을 입력하세요.">
+                <button>검색</button>
+            </div>
+    </main>
+
+    <footer class="footer">
+        <div>
+            <p>MY COMPANY</p>
+            <p>주소: 서울시 마포구 | 대표전화:02-123-4567</p>
+            <p>이메일:contact@mycompany.com</p>
+            <p>@2026 MY COMPANY. All Right Resolved</p>
+        </div>
+    </footer>
+
+</body>
+</html>

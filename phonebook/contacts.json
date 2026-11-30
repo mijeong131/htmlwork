@@ -1,0 +1,66 @@
+[
+    {
+        "id": 1,
+        "name": "Hello Kitty",
+        "phone": "010-8148-6703",
+        "pic": "https://lh6.googleusercontent.com/proxy/cLwdq_ULE230xSXTIJRKex00-91F8Q2Fpg_kIr0jl5MAoLUmm_hzPmQUUQjnuJIw9n8CP4eqD4-lMmIddcYPos_ydU6pqolu93XWzhH8xAoUewwMlBYDudeplntp",
+        "email": "hellokitty@gmail.com",
+        "address": "Seoul, South Korea"
+    },
+    {
+        "id": 2,
+        "name": "My Melody",
+        "phone": "010-2324-3010",
+        "pic": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaZmqq81_xMR9Z0u8ypzw5FbwyAmS9XdzdaUb0jtyw1Q&s=10",
+        "email": "mymelody@naver.com",
+        "address": "Incheon, South Korea"
+    },
+    {
+        "id": 3,
+        "name": "Kuromi",
+        "phone": "010-2601-7405",
+        "pic": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfRTxQKZkQQSxrPChIBv3JrwW2tHhXreO60X8_VYTexQ&s=10",
+        "email": "kuromi@gmail.com",
+        "address": "Busan, South Korea"
+    },
+    {
+        "id": 4,
+        "name": "Pompompurin",
+        "phone": "010-6367-9861",
+        "pic": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWqkzNa8YxEwBi9ixdH-TMBLsxFvpMFNcMuxsLfFRxzA&s=10",
+        "email": "pompompurin@naver.com",
+        "address": "Seoul, South Korea"
+    },
+    {
+        "id": 5,
+        "name": "Cinnamoroll",
+        "phone": "010-9092-3173",
+        "pic": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoUA6E69e6Iq-SBYYFT_YqcwyeCzBjnoq81HWXJjmnKA&s=10",
+        "email": "cinnamoroll@gmail.com",
+        "address": "Jeju, South Korea"
+    },
+    {
+        "id": 6,
+        "name": "Pochacco",
+        "phone": "010-9370-7920",
+        "pic": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-qVkbMy_tVnlGaQ4w0QV6CSLEYbs3Izet6IZVT2Q4NQ&s=10",
+        "email": "pochacco@gmail.com",
+        "address": "Daejeon, South Korea"
+    },
+    {
+        "id": 7,
+        "name": "Kerokerokeroppi",
+        "phone": "010-7792-0845",
+        "pic": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzd9DmHaFFH5wd2VGYtpT4OhO2gQSs7LWWDvMHt6NN3g&s=10",
+        "email": "keroppi@naver.com",
+        "address": "Daegu, South Korea"
+    },
+    {
+        "id": 8,
+        "name": "Bad Badtz-Maru",
+        "phone": "010-7359-1342",
+        "pic": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTF5XulZg0vQFjKP5ondqpj8HUaluPfU413iSMGgjH9bw&s=10",
+        "email": "badtzmaru@naver.com",
+        "address": "Gwangju, South Korea"
+    }
+]

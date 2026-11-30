@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마포구청 만들기</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 맨 위 메뉴 */
+        .top-menu {
+            padding: 18px 3%;
+            border-bottom: 1px solid #ddd;
+            overflow-x: auto;
+        }
+
+        .top-menu ul {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            min-width: max-content;
+        }
+
+        .top-menu li {
+            font-size: 15px;
+            color: gray;
+            white-space: nowrap;
+        }
+
+        .top-menu li:first-child {
+            color: #0060a5;
+            font-weight: bold;
+        }
+
+        /* 로그인 메뉴 오른쪽 정렬 */
+        .login {
+            margin-left: auto;
+        }
+        
+        .top-menu li.login {
+            color: #005490;
+            font-weight: bold;
+        }
+
+        /* 로고 부분 */
+        .logo {
+            padding: 20px 8%;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo i {
+            font-size: 45px;
+            color: #00a5df;
+        }
+
+        .logo h2 {
+            font-size: 22px;
+            margin: 0;
+        }
+
+        .logo span {
+            color: #00a5df;
+        }
+
+        /* 파란색 메뉴 */
+        .main-menu {
+            background-color: #024f8d;
+            padding: 10px 5%;
+        }
+
+        .main-menu ul {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .main-menu li {
+            color: white;
+            font-size: 18px;
+            white-space: nowrap;
+        }
+
+        /* 검색창 */
+        .search-box {
+            display: flex;
+            align-items: center;
+            width: 300px;
+            height: 45px;
+            background-color: white;
+            border-radius: 30px;
+            padding: 0 18px;
+        }
+
+        .search-box input{
+            width: 100%;
+            min-width: 0;
+            border: none;  
+            outline: none;
+            background: transparent;
+        }
+        
+        .search-box i{
+            color: gray;
+            font-size: 20px;
+        }
+
+        /* 본문 전체 */
+        .content {
+            min-height: 650px;
+            background-color: #f5f5f5;
+            padding: 60px;
+        }
+
+        .info-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 35px;
+            max-width: 945;
+        }
+
+        .info-list li {
+            background-color: white;
+            width: 210px;
+            height: 160px;
+            text-align: center;
+            padding: 30px 10px;
+            box-shadow: 0 10px 25px #ddd;
+        }
+
+        .info-list i {
+            display: block;
+            font-size: 45px;
+            color: #555555f0;
+            margin-bottom: 20px;
+        }
+
+        .info-list p {
+            font-size: 19px;
+            color: black;
+            margin: 0;
+        }
+
+    </style>
+</head>
+
+
+<body>
+    <header class="header">
+        <!-- 맨 위 메뉴 -->
+        <div class="top-menu">
+            <ul >
+                <li>마포구청</li>
+                <li>보건소</li>
+                <li>평생학습포털</li>
+                <li>동주민센터</li>
+                <li>문화관광</li>
+                <li>마포청년정보</li>
+                <li>교육의 달</li>
+                <li>마포구의회</li>
+
+                <li class="login">
+                    <i class="fa-solid fa-comment-dots"></i> 구정소식 문자알림
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-lock"></i> 로그인
+                </li>
+
+                <li>
+                    <i class="fa-regular fa-user"></i> 마이페이지
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-globe"></i> 언어선택
+                </li>
+            </ul>
+        </div>
+
+        <!-- MAPO 로고 -->
+        <div class="logo">
+            <i class="fa-solid fa-mountain-sun"></i>
+
+            <h2>
+                다시 뛰는 <span>마포</span>!<br>
+                함께하는 미래
+            </h2>
+        </div>
+
+        <!-- 파란색 메뉴 -->
+        <div class="main-menu">
+            <ul>
+                <li>전자민원창구</li>
+                <li>소통과 참여</li>
+                <li>열린행정</li>
+                <li>마포구 소개</li>
+                <li>분야별 정보</li>
+
+                <li>
+                    <div class="search-box">
+                        <input type="text" placeholder="">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+    </header>
+
+    <main class="content">
+        <ul class="info-list">
+            <li>
+                <i class="fa-solid fa-wheelchair"></i>
+                <p>사회복지</p>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-bell"></i>
+                <p>안전마포</p>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-piggy-bank"></i>
+                <p>일자리/경제</p>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-lightbulb"></i>
+                <p>교육/생활체육</p>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-car"></i>
+                <p>교통/주차</p>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-tree"></i>
+                <p>환경/재활용</p>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-building"></i>
+                <p>건축/부동산</p>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-dog"></i>
+                <p>동물복지</p>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-stethoscope"></i>
+                <p>건강정보</p>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-heart"></i>
+                <p>아동친화도시</p>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-house"></i>
+                <p>베이비시터하우스<br>어린이집</p>
+            </li>
+        </ul>
+    </main>
+
+</body>
+</html>

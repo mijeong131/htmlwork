@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <title>Delete Contact</title>
+
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+
+        body{
+            margin: 0;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            padding-top: 20px;
+        }
+
+        .container{
+            width: 390px;
+            max-width: 100%;
+            background-color: #dfdfdf;
+            padding: 12px;
+        }
+
+        .header{
+            height: 45px;
+            background-color: #535269;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            position: relative;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        /* 왼쪽 뒤로가기 화살표 */
+        .back{
+            position: absolute;
+            left: 15px;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* 연락처 삭제 전체 영역 */
+        .delete-area{
+            margin-top: 10px;
+            height: 550px;
+            background-color: #f2f2f2;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* 삭제 확인 내용 영역 */
+        .confirm-area{
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 프로필 사진 영역 */
+        .profile{
+            position: relative;
+            width: 140px;
+            height: 140px;
+        }
+
+        .profile img{
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* 빨간색 경고 아이콘 */
+        .warning{
+            position: absolute;
+            right: -3px;
+            bottom: -13px;
+            font-size: 50px;
+            color: #ff3333;
+        }
+
+        /* 삭제 확인 문구 */
+        .confirm-text{
+            margin-top: 25px;
+            text-align: center;
+            font-size: 17px;
+            line-height: 23px;
+        }
+
+        /* 삭제할 연락처 이름 */
+        .name{
+            width: 65%;
+            border-top: 1px solid #bbbbbb;
+            margin-top: 10px;
+            padding-top: 12px;
+            text-align: center;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        /* 하단 버튼 영역 */
+        .button-area{
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px;
+            border-top: 1px solid #bbbbbb;
+        }
+
+        .button-area button{
+            flex: 1;
+            height: 40px;
+            border: none;
+            border-radius: 5px;
+            font-size: 17px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+        }
+
+        .delete{
+            background-color: #ff3333;
+        }
+
+        .cancel{
+            background-color: #666666;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="header">
+
+            <div class="back">
+                <i class="fa-solid fa-angle-left"></i>
+            </div>
+
+            <span>Delete Contact</span>
+
+        </div>
+
+        <div class="delete-area">
+
+            <div class="confirm-area">
+
+                <div class="profile">
+                    <img id="profilePic" alt="프로필 사진" hidden>
+
+                    <div class="warning">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                </div>
+
+                <div class="confirm-text">
+                    Are you sure you want to delete<br>
+                    this contact?
+                </div>
+
+                <div class="name" id="name"></div>
+
+            </div>
+
+            <div class="button-area">
+                <button class="delete" type="button">Delete</button>
+                <button class="cancel" type="button">Cancel</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+
+        // 주소에서 전달받은 연락처 ID 확인
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
+
+        const xhr = new XMLHttpRequest();
+
+        xhr.open("GET", "contacts.json");
+
+        xhr.onload = function(){
+            if(xhr.status == 200){
+                let data = JSON.parse(xhr.responseText);
+
+                let contact = null;
+
+                // ID가 없으면 화면 확인용으로 첫 번째 연락처 사용
+                if(id == null){
+                    contact = data[0];
+                }
+                else{
+                    // 전달받은 ID와 일치하는 연락처 찾기
+                    for(let i = 0; i < data.length; i++){
+                        if(data[i].id == id){
+                            contact = data[i];
+                            break;
+                        }
+                    }
+                }
+
+                // 삭제할 연락처의 사진과 이름 출력
+                if(contact){
+                    document.querySelector("#profilePic").src = contact.pic;
+                    document.querySelector("#profilePic").hidden = false;
+
+                    document.querySelector("#name").textContent = contact.name;
+                }
+                else{
+                    document.querySelector("#name").textContent = "Contact not found";
+                }
+            }
+        };
+
+        xhr.send();
+
+    </script>
+</body>
+</html>

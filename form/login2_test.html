@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        .logins {
+            display: flex;
+            flex-direction: column;
+            background-color: #eeeeee;
+            width: 70%;
+            margin: 30px auto;
+            padding: 30px;
+            gap: 8px;
+            border-radius: 10px;
+        }
+
+        .login {
+            color: purple;
+            font-weight: bold;
+            margin: 0 0 25px 0;
+        }
+
+        .login-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            list-style: none;
+            margin: 0;
+            padding: 0 20px;
+        }
+
+        .login-list > li {
+            width: 100%;
+        }
+
+        .logins input[type="email"],
+        .logins input[type="password"] {
+            width: 100%;
+            height: 35px;
+            padding: 8px;
+            border: none;
+            border-radius: 10px;
+            background-color: #dddddd;
+        }
+
+        .logins input[type="submit"] {
+            width: 100%;
+            height: 35px;
+            background-color: mediumpurple;
+            color: white;
+            border: none;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <form action="login_proc.html" method="post">
+        <div class="logins">
+            <h2 class="login">Login</h2>
+
+            <ul class="login-list">
+                <li>
+                    <input type="email" name="email" placeholder="Email">
+                </li>
+
+                <li>
+                    <input type="password" name="password" placeholder="Password">
+                </li>
+
+                <li>
+                    <label>
+                        <input type="checkbox" name="id">아이디 저장하기
+                    </label>
+                </li>
+
+                <li>회원가입</li>
+
+                <li>
+                    <input type="submit" value="Login">
+                </li>
+            </ul>
+        </div>
+    </form>
+</body>
+</html>

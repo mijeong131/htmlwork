@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <title>Edit Contact</title>
+
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+
+        body{
+            margin: 0;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            padding-top: 20px;
+        }
+
+        .container{
+            width: 390px;
+            max-width: 100%;
+            background-color: #dfdfdf;
+            padding: 12px;
+        }
+
+        .header{
+            height: 45px;
+            background-color: #535269;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            position: relative;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        /* 왼쪽 뒤로가기 화살표 */
+        .back{
+            position: absolute;
+            left: 15px;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* 연락처 수정 전체 영역 */
+        .edit-area{
+            margin-top: 10px;
+            height: 550px;
+            background-color: #f2f2f2;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* 입력창 전체 영역 */
+        .input-area{
+            padding: 15px;
+        }
+
+        /* 입력창 한 줄 */
+        .input-box{
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 10px;
+        }
+
+        /* 입력창 위의 항목 이름 */
+        .input-box label{
+            font-size: 16px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        /* 정보 수정 입력창 */
+        .input-box input{
+            width: 100%;
+            height: 42px;
+            border: 1px solid #bbbbbb;
+            border-radius: 5px;
+            padding: 8px 10px;
+            font-size: 16px;
+            background-color: white;
+        }
+
+        /* 하단 버튼 영역 */
+        .button-area{
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px;
+            border-top: 1px solid #bbbbbb;
+        }
+
+        .button-area button{
+            flex: 1;
+            height: 40px;
+            border: none;
+            border-radius: 5px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .save{
+            background-color: #5555ff;
+            color: white;
+            font-weight: bold;
+        }
+
+        .cancel{
+            background-color: #d9d9d9;
+            color: #777777;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="header">
+
+            <div class="back">
+                <i class="fa-solid fa-angle-left"></i>
+            </div>
+
+            <span>Edit Contact</span>
+
+        </div>
+
+        <div class="edit-area">
+
+            <div class="input-area">
+
+                <div class="input-box">
+                    <label for="name">Name</label>
+                    <input type="text" id="name">
+                </div>
+
+                <div class="input-box">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone">
+                </div>
+
+                <div class="input-box">
+                    <label for="email">Email</label>
+                    <input type="email" id="email">
+                </div>
+
+                <div class="input-box">
+                    <label for="address">Address</label>
+                    <input type="text" id="address">
+                </div>
+
+            </div>
+
+            <div class="button-area">
+                <button class="save" type="button">Save</button>
+                <button class="cancel" type="button">Cancel</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+
+        // 주소에서 전달받은 연락처 ID 확인
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
+
+        const xhr = new XMLHttpRequest();
+
+        xhr.open("GET", "contacts.json");
+
+        xhr.onload = function(){
+            if(xhr.status == 200){
+                let data = JSON.parse(xhr.responseText);
+
+                let contact = null;
+
+                // ID가 없으면 화면 확인용으로 첫 번째 연락처 사용
+                if(id == null){
+                    contact = data[0];
+                }
+                else{
+                    // 전달받은 ID와 일치하는 연락처 찾기
+                    for(let i = 0; i < data.length; i++){
+                        if(data[i].id == id){
+                            contact = data[i];
+                            break;
+                        }
+                    }
+                }
+
+                // 기존 연락처 정보를 입력창에 출력
+                if(contact){
+                    document.querySelector("#name").value = contact.name;
+                    document.querySelector("#phone").value = contact.phone;
+                    document.querySelector("#email").value = contact.email || "";
+                    document.querySelector("#address").value = contact.address || "";
+                }
+            }
+        };
+
+        xhr.send();
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>서시 줄바꿈</title>
+
+    <style>
+        div{
+            border: 1px solid red;
+            letter-spacing: 1px;
+            word-spacing: 3px;
+            line-height: 2;
+            margin-bottom: 20px;
+
+            /* 한칸을 넘어갈 경우 감싸지 않는다.
+            감싸지 않는다는 것은 border를 글자가 넘쳐난다. 
+            박스에 글자가 넘쳐나지 않고 줄바꿈 기본값 npwrap하면 박스를 넘어감*/
+            white-space: nowrap;
+
+            /* 박스를 넘쳐나는 글은 글이 보이지 않게 숨김 */
+            overflow: hidden;
+
+            /* 기사내용에서 제목과 글이 있을 경우
+            제목이 길면 넘쳐나는 문제가 발생 넘어가면 ...출력 */
+            text-overflow: ellipsis;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        죽는 날까지 하늘을 우러러 한 점 부끄럼이 없기를, 잎새에 이는 바람에도 나는 괴로워했다.<br>
+        별을 노래하는 마음으로 모든 죽어가는 것을 사랑해야지<br>
+        그리고 나한테 주어진 길을 걸어가야겠다.<br>
+        오늘 밤에도 별이 바람에 스치운다.
+    </div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+
+        li{
+            border: 1px solid gray;
+            list-style: none;
+            display: inline;
+            /* 패딩이 늘어나도 늘어나는거같아보이는거지 같이 늘어나지않음 살짝 넓어짐 */
+            padding: 12px 8px;
+        }
+
+        ul{
+            padding: 0;
+            margin: 0;
+            text-align: center;
+        }
+
+        li:hover{
+            background-color: gainsboro;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <p></p>
+    <div>
+        <ul>
+            <!-- 리스트 처럼 만들기 <li> -->
+            <li>학교소개</li>
+            <li>학습안내</li>
+            <li>방과후안내</li>
+            <li>게시판</li>
+        </ul>
+    </div>
+</body>
+</html>

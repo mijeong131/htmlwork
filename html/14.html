@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <title>Document</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        .menu-bar{
+            display: none;
+        }
+
+        body{
+            margin: 0px;
+            background-color: gray;
+        }
+
+        .header{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+            padding: 0 30px;
+            background-color: rgba(9, 9, 88, 0.923);
+            color: white;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav{
+            height: 100%;
+        }
+
+        .nav ul {
+            display: flex;
+            align-items: stretch;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            gap: 10px;
+            height: 100%;
+        }
+
+        .menu ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav li{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 0 18px;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .nav li:hover{
+            background-color: white;
+            color: black;
+            border-radius: 10px;
+        }
+
+
+
+        @media (max-width: 768px) {
+
+            /* 헤더를 세로로 배치 */
+            .header {
+                height: auto;
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            /* 로고 숨기기 */
+            .logo {
+            display: none;
+            }
+
+            .nav {
+                width: 100%;
+                height: auto;
+            }
+
+            .nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .nav li {
+                width: 200px;
+                height: 50px;
+                text-align: center;
+                justify-content: center;
+                padding: 10px;
+            }
+
+            .header {
+                position: relative;
+            }
+
+            .menu-bar {
+                display: block;
+                position: absolute;
+                top: 20px;
+                left: 20px;
+                font-size: 25px;
+                color: white;
+            }
+
+        }
+    </style>
+</head>
+<body>
+    <header class = "header">
+        <div class = "logo">
+            <i class="fa-brands fa-accusoft"></i> 
+            <span>MYOUNGJI</span>
+        </div>
+
+    <div class = "nav">
+        <ul>
+            <li>회사소개</li>
+            <li>사업안내</li>
+            <li>예약안내</li>
+            <li>갤러리</li>
+            <li>게시판</li>
+        </ul>
+    </div>
+
+    <div class = "menu">
+        <ul>
+            <li><i class="fa-solid fa-envelope"></i></li>
+            <li><i class="fa-solid fa-camera"></i></li>
+            <li><i class="fa-solid fa-user-plus"></i></li>
+        </ul>
+    </div>
+
+    <i class="fa-solid fa-bars menu-bar"></i>
+</header>
+    
+</body>
+</html>
